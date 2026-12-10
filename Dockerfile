@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=ghcr.io/containerbase/base
-ARG CONTAINERBASE_VERSION=15.1.23
+ARG CONTAINERBASE_VERSION=15.1.24
 
 FROM ghcr.io/containerbase/base:${CONTAINERBASE_VERSION}
 

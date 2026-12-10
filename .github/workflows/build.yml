@@ -8,6 +8,8 @@ on:
 
   pull_request:
 
+  merge_group:
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
@@ -39,8 +41,10 @@ jobs:
       packages: write
 
     steps:
+      # the build context must not contain the token, merge groups build fork code
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           show-progress: false
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -84,6 +88,9 @@ jobs:
   release:
     needs:
       - success
+    # merge groups run with write permissions and can contain fork code, which
+    # this job would run with persisted credentials
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-26.04
     permissions:
       contents: write

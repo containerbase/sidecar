@@ -29,6 +29,7 @@ jobs:
       - name: ⚙️ Setup
         uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
         with:
+          persist-credentials: false
           save-cache: true
       - run: pnpm prettier
 

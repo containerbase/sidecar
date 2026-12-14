@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5501e809134a0c8caec06905a3b5a7042c530c48 # v5.6.1
+        uses: containerbase/internal-tools/setup@be95d2934fcb73e202c69aed40bf85b1efe618ba # v5.6.2
         with:
           persist-credentials: false
           save-cache: true
@@ -57,7 +57,7 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ env.OWNER }} --password-stdin
 
       - name: Publish to ghcr.io and docker.io
-        uses: containerbase/internal-tools@5501e809134a0c8caec06905a3b5a7042c530c48 # v5.6.1
+        uses: containerbase/internal-tools@be95d2934fcb73e202c69aed40bf85b1efe618ba # v5.6.2
         with:
           command: docker-builder
           image-prefix: ghcr.io/${{ env.OWNER }}
